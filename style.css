@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(#fff1eb, #ace0f9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+.screen { max-width: 420px; }
+.hidden { display: none; }
+
+button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #ff8fab;
+  color: white;
+}
+
+button:hover { background: #ff7096; }
+
+/* ---------- BOUQUET ---------- */
+
+#bouquet {
+  position: relative;
+  width: 300px;
+  height: 380px;
+  margin: auto;
+  cursor: pointer;
+  animation: sway 4s ease-in-out infinite;
+}
+
+/* ---------- FLOWERS ---------- */
+
+.flower {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  animation: bloom 1.2s ease forwards;
+  z-index: 3;
+}
+
+/* Centered arc layout */
+.f1 { top: 160px; }
+.f2 { top: 130px; left: calc(50% - 40px); }
+.f3 { top: 105px; left: calc(50% - 65px); }
+.f4 { top: 75px;  left: calc(50% - 45px); }
+.f5 { top: 50px;  left: 50%; }
+.f6 { top: 75px;  left: calc(50% + 45px); }
+.f7 { top: 105px; left: calc(50% + 65px); }
+.f8 { top: 130px; left: calc(50% + 40px); }
+.f9 { top: 175px; left: calc(50% + 20px); }
+.f10{ top: 175px; left: calc(50% - 20px); }
+
+/* Petals */
+.petal {
+  position: absolute;
+  width: 20px;
+  height: 30px;
+  top: 0;
+  left: 14px;
+  border-radius: 50% 50% 0 0;
+  transform-origin: bottom center;
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,0.15);
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(45deg); }
+.petal:nth-child(3) { transform: rotate(90deg); }
+.petal:nth-child(4) { transform: rotate(135deg); }
+.petal:nth-child(5) { transform: rotate(180deg); }
+.petal:nth-child(6) { transform: rotate(225deg); }
+.petal:nth-child(7) { transform: rotate(270deg); }
+.petal:nth-child(8) { transform: rotate(315deg); }
+
+.center {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #ffd166;
+  border-radius: 50%;
+  top: 18px;
+  left: 18px;
+  z-index: 4;
+}
+
+/* Flower Colors */
+.pink .petal { background: #ff7aa2; }
+.red .petal { background: #ff4d6d; }
+.peach .petal { background: #ffb703; }
+
+/* Bloom Animation */
+@keyframes bloom {
+  0% { transform: translateX(-50%) scale(0); }
+  70% { transform: translateX(-50%) scale(1.15); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+/* ---------- STEMS ---------- */
+
+.stems {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  width: 10px;
+  height: 180px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: linear-gradient(#4caf50, #2e7d32);
+  z-index: 0;
+}
+
+/* Curved side stems */
+.stems::before,
+.stems::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 170px;
+  bottom: 0;
+  border-radius: 10px;
+  background: linear-gradient(#4caf50, #2e7d32);
+}
+
+.stems::before {
+  left: -25px;
+  transform: rotate(-18deg);
+}
+
+.stems::after {
+  right: -25px;
+  transform: rotate(18deg);
+}
+
+/* ---------- LEAVES ---------- */
+
+.stems::after,
+.stems::before {
+  box-shadow:
+    -20px -40px 0 0 #3fa34d,
+    20px -60px 0 0 #3fa34d;
+}
+
+/* ---------- RIBBON ---------- */
+
+.ribbon {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  width: 100px;
+  height: 35px;
+  background: #ff5d8f;
+  transform: translateX(-50%) rotate(-5deg);
+  border-radius: 20px;
+  z-index: 2;
+}
+
+.ribbon::before,
+.ribbon::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #ff5d8f;
+  top: 5px;
+  border-radius: 0 0 20px 20px;
+}
+
+.ribbon::before { left: -20px; transform: rotate(25deg); }
+.ribbon::after { right: -20px; transform: rotate(-25deg); }
+
+/* ---------- SWAY ANIMATION ---------- */
+
+@keyframes sway {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ---------- LETTER ---------- */
+
+#letter {
+  position: absolute;
+  background: white;
+  width: 340px;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+#closeBtn { margin-top: 15px; }
